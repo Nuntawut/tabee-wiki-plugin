@@ -19,7 +19,7 @@ updated: 2026-12-01
 | วางแผนเวลายื่นคำขอ | [[annual-timeline]] → [[process-flowchart]] |
 | เตรียม SER และหลักฐาน | [[ser-structure]] → [[evidence-criteria-map]] → [[course-portfolio]] |
 | ดูความพร้อมของแต่ละหลักสูตร | [[programs-overview]] |
-| เพิ่มหลักสูตรใหม่ | `/new-program` |
+| เพิ่มหลักสูตรใหม่ | `/tabee-wiki:new-program` |
 | ข้อกำหนดเฉพาะสาขา | [[fields-overview]] |
 | ดูเรื่องที่ยังไม่ชัดและต้องถามสภาวิศวกร | [[open-questions]] |
 | รู้ว่าข้อมูลมาจากไหน เชื่อได้แค่ไหน | [[source-hierarchy]] → [[confidence-levels]] |

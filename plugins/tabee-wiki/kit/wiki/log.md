@@ -11,5 +11,5 @@ updated: 2026-12-02
 
 ## [2026-12-02] init | TABEE Wiki kit 1.0.0
 - ความรู้กลาง (แกนกลางและชั้นสาขา) ตรวจกับ PDF ต้นฉบับ D01–D11 (ไทยและอังกฤษ) แล้ว ทะเบียนไฟล์อยู่ใน `raw/pdf/README.md` ใช้ `python3 scripts/fetch_pdfs.py --get` ดาวน์โหลด
-- ยังไม่มีหลักสูตร เพิ่มด้วย `/new-program` ดู [[programs-overview]]
+- ยังไม่มีหลักสูตร เพิ่มด้วย `/tabee-wiki:new-program` ดู [[programs-overview]]
 - คำถามค้างที่ต้องยืนยันกับสภาวิศวกรอยู่ใน [[open-questions]]

@@ -19,14 +19,14 @@ wiki นี้ใช้ได้กับหลักสูตรวิศวก
 |---|---|---|---|---|---|
 <!-- PROGRAMS:END -->
 
-ตารางนี้สร้างโดย `scripts/new_program.py` (เรียกผ่าน `/new-program`) อย่าแก้ระหว่างเครื่องหมาย PROGRAMS ด้วยมือ
+ตารางนี้สร้างโดย `scripts/new_program.py` (เรียกผ่าน `/tabee-wiki:new-program`) อย่าแก้ระหว่างเครื่องหมาย PROGRAMS ด้วยมือ
 
 ## วิธีเพิ่มหลักสูตรใหม่
 
 1. หาสาขาของหลักสูตรใน [[fields-overview]] ถ้ายังไม่มีหน้าสาขา `field-…` ให้สร้างก่อน หรือใช้ [[fields-overview]] ชั่วคราว
-2. พิมพ์ `/new-program <code> <ชื่อหลักสูตร>` เช่น `/new-program ee วิศวกรรมไฟฟ้า` จะได้ `programs/<code>/<code>-profile.md`, `<code>-readiness.md` และโฟลเดอร์ `raw/programs/<code>/`
+2. พิมพ์ `/tabee-wiki:new-program <code> <ชื่อหลักสูตร>` เช่น `/tabee-wiki:new-program ee วิศวกรรมไฟฟ้า` จะได้ `programs/<code>/<code>-profile.md`, `<code>-readiness.md` และโฟลเดอร์ `raw/programs/<code>/`
 3. ตรวจว่าหลักสูตรอยู่ในรายชื่อ [[accredited-programs]] หรือไม่ แล้วกรอกในหน้า profile
-4. วางเอกสารของหลักสูตรใน `raw/programs/<code>/` แล้วใช้ `/ingest` ทีละไฟล์ ข้อมูลจะถูกเขียนลง `programs/<code>/` เท่านั้น
+4. วางเอกสารของหลักสูตรใน `raw/programs/<code>/` แล้วใช้ `/tabee-wiki:ingest` ทีละไฟล์ ข้อมูลจะถูกเขียนลง `programs/<code>/` เท่านั้น
 
 ## กติกาของชั้นหลักสูตร
 

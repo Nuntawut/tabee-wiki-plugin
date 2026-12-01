@@ -7,6 +7,7 @@ duplicate slugs. Warnings: orphans, <2 outgoing links, empty sources,
 """
 from __future__ import annotations
 
+import re
 import sys
 from collections import Counter, defaultdict
 
@@ -21,6 +22,9 @@ LABEL_DOC_OK = {"confidence-levels", "source-hierarchy"}
 NONSTANDARD = ["รายงานการประเมินตนเอง", "ปัญหาวิศวกรรมที่ซับซ้อน", "รับรองอย่างมีเงื่อนไข", "ผู้มีส่วนได้เสีย",
                "สาขาควบคุม", "รูปแบบความรู้", "หลักสูตรเรา", "Exit meeting", "Knowledge profile", "Course portfolio", "ปฎิ"]
 TERM_DOC_OK = {"terminology-mapping", "glossary", "log", "index"}  # pages that discuss or quote the variants
+# CLAUDE.md §4.4 — things that look like personal data
+PII = [(re.compile(r"(?<![\d.])\d{13}(?![\d.])"), "13-digit number"),
+       (re.compile(r"[\w.+-]+@(?!coe\.or\.th)[\w-]+(?:\.[\w-]+)+"), "e-mail address")]
 ALLOWED = {"confidence": {"high", "medium", "low"}, "priority": {"high", "medium", "low"},
            "status": {"open", "partly", "resolved"}}
 
@@ -83,6 +87,10 @@ def main() -> int:
         for key, ok in ALLOWED.items():
             if key in p.meta and p.meta[key] not in ok:
                 warns["frontmatter value not in schema"].append(f"{rel}: {key}: {p.meta[key]}")
+        for n, line in enumerate(p.body.splitlines(), 1):
+            for rx, what in PII:
+                if "http" not in line and rx.search(line):
+                    warns["possible personal data (CLAUDE.md 4.4)"].append(f"{rel}:{n}: {what}")
         if p.slug not in TERM_DOC_OK:
             for n, line in enumerate(p.body.splitlines(), 1):
                 if "http" in line:

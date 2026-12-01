@@ -6,12 +6,13 @@ argument-hint: "[โฟลเดอร์ปลายทาง]  — ว่า�
 
 # /tabee-wiki:tabee-init — เริ่ม TABEE Wiki
 
-ชุดตั้งต้น (kit) อยู่ที่ `${CLAUDE_PLUGIN_ROOT}/kit` โฟลเดอร์ปลายทาง: **$ARGUMENTS** (ถ้าว่าง ใช้โฟลเดอร์ปัจจุบันของ session)
+ชุดตั้งต้น (kit) อยู่ที่ `${CLAUDE_PLUGIN_ROOT}/kit` อาร์กิวเมนต์: **$ARGUMENTS** — คำแรกคือโฟลเดอร์ปลายทาง (ว่างหรือ `.` = โฟลเดอร์ปัจจุบันของ session) ข้อความที่เหลือเป็นคำสั่งเพิ่มเติมของผู้ใช้ ไม่ใช่ส่วนของ path
 
 ## 0. ตรวจก่อนเริ่ม
 1. ถ้าปลายทางมี `CLAUDE.md` หรือ `wiki/` อยู่แล้ว **หยุด**: บอกผู้ใช้ว่ามี wiki อยู่แล้ว ถ้าต้องการความรู้รุ่นใหม่ให้ใช้ `/tabee-wiki:tabee-update`
 2. ถ้าปลายทางมีไฟล์อื่นอยู่ (ไม่ใช่โฟลเดอร์ว่าง) ให้แสดงรายการแล้วถามผู้ใช้ว่าจะสร้าง wiki ในโฟลเดอร์นี้หรือโฟลเดอร์ย่อยใหม่ เช่น `tabee-wiki/`
-3. ต้องมี `python3` (3.9 ขึ้นไป) และ `git`: `python3 --version && git --version` ถ้าไม่มี ให้บอกวิธีติดตั้งแล้วหยุด
+3. ต้องมี Python 3.9 ขึ้นไปและ `git`: `python3 --version && git --version` ถ้าไม่มีคำสั่ง `python3` ให้ลอง `python --version` (พบบ่อยบน Windows) แล้วใช้ `python` แทน `python3` ในทุกคำสั่งต่อจากนี้ ถ้าไม่มี Python หรือ git ให้บอกวิธีติดตั้งแล้วหยุด
+4. git ต้องรู้ชื่อผู้ commit: `git config user.name; git config user.email` ค่าที่ตั้งแบบ global ถือว่าใช้ได้ ถ้าค่าใดว่าง ให้ถามผู้ใช้ว่าจะใช้ชื่อและอีเมลอะไร แล้วตั้งเฉพาะ repo นี้หลัง `git init` ด้วย `git config user.name "…"` และ `git config user.email "…"` (ไม่ใส่ `--global`) ห้ามเดาหรือแต่งค่าเอง
 
 ## 1. คัดลอก kit
 ```bash
@@ -22,7 +23,9 @@ rsync -a --ignore-existing "${CLAUDE_PLUGIN_ROOT}/kit/" "<ปลายทาง>
 ## 2. ตรวจและเริ่ม git
 ```bash
 cd "<ปลายทาง>" && python3 scripts/build_index.py && python3 scripts/lint.py --quiet
-git init -q 2>/dev/null; git add -A && git commit -q -m "init: TABEE wiki kit <version>"
+git init -q 2>/dev/null   # ถ้าเป็น repo อยู่แล้วจะไม่กระทบ
+# (ตั้ง user.name / user.email ของ repo ตรงนี้ ถ้าข้อ 0.4 พบว่ายังว่าง)
+git add -A && git commit -q -m "init: TABEE wiki kit <version>"
 ```
 อ่าน `<version>` จาก `.tabee-kit/manifest.json` lint ต้องได้ error 0
 
@@ -41,5 +44,5 @@ python3 scripts/fetch_pdfs.py --get
 - เปิดโฟลเดอร์เป็น vault ใน Obsidian เพื่ออ่านและดู Graph view (ตั้งสีตามชั้นไว้แล้ว)
 - คำสั่งหลัก: `/tabee-wiki:ingest <ไฟล์>` • `/tabee-wiki:ask-wiki <คำถาม>` • `/tabee-wiki:lint-wiki` • `/tabee-wiki:new-program <code> <ชื่อ>` • `/tabee-wiki:tabee-update`
 - เริ่มที่ `wiki/index.md` (ตาราง "เริ่มอ่านจากตรงนี้") และ `wiki/gaps/open-questions.md` (คำถามที่ยังต้องยืนยันกับสภาวิศวกร)
-- เอกสารของหลักสูตรวางใน `raw/programs/<code>/` แล้วใช้ `/tabee-wiki:ingest`
-- สร้างกราฟ HTML: `python3 scripts/build_graph.py` แล้วเปิด `graph.html`
+- เอกสารของหลักสูตรวางใน `raw/programs/<code>/` แล้วใช้ `/tabee-wiki:ingest` โฟลเดอร์นี้**ไม่ถูกเก็บใน git** เพราะอาจมีข้อมูลส่วนบุคคล ผู้ใช้ต้องสำรองไฟล์เหล่านี้เอง และ wiki จะไม่บันทึกชื่อหรือคะแนนรายบุคคลของนักศึกษา (`CLAUDE.md` ข้อ 4.4)
+- สร้างกราฟ HTML: `python3 scripts/build_graph.py` แล้วเปิด `graph.html` (กราฟไม่รวมหน้า index และ log จึงมีจุดน้อยกว่าจำนวนหน้า 2 หน้า และ `graph.html` ไม่เก็บใน git เพราะสร้างใหม่ได้)

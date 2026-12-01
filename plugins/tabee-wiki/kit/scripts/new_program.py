@@ -31,6 +31,7 @@ def main() -> int:
     ap.add_argument("--institution", default="ยังไม่ระบุ")
     ap.add_argument("--accredited", default="ยังไม่ยืนยัน (ตรวจจากรายชื่อใน accredited-programs)")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--relink", action="store_true", help="program exists: only switch its field page to --field")
     a = ap.parse_args()
 
     code = a.code.strip().lower()
@@ -45,6 +46,24 @@ def main() -> int:
         "{{date}}": date.today().isoformat(),
     }
     pdir = WIKI / "programs" / code
+    if a.relink:
+        ov = OVERVIEW.read_text(encoding="utf-8")
+        m = re.search(rf"^\| `{re.escape(code)}` \|[^|]*\|[^|]*\| \[\[([^\]]+)\]\] \|", ov, flags=re.M)
+        if not m:
+            sys.exit(f"program '{code}' is not registered in programs-overview")
+        old = m.group(1)
+        targets = [OVERVIEW] + sorted(pdir.glob("*.md"))
+        n = 0
+        for f in targets:
+            t = f.read_text(encoding="utf-8")
+            if f == OVERVIEW:
+                new = "\n".join(l.replace(f"[[{old}]]", f"[[{a.field}]]") if l.startswith(f"| `{code}` |") else l for l in t.split("\n"))
+            else:
+                new = t.replace(f"[[{old}]]", f"[[{a.field}]]")
+            if new != t:
+                f.write_text(new, encoding="utf-8"); n += 1
+        print(f"relinked {code}: [[{old}]] → [[{a.field}]] in {n} file(s)")
+        return 0
     pdir.mkdir(parents=True, exist_ok=True)
     raw = ROOT / "raw" / "programs" / code
     raw.mkdir(parents=True, exist_ok=True)

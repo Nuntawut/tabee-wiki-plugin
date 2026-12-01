@@ -4,3 +4,7 @@
 .trash/
 graph.html
 raw/pdf/*.pdf
+# เอกสารของหลักสูตรอาจมีข้อมูลส่วนบุคคล — ไม่เก็บใน git (สำรองแยกเอง)
+raw/programs/*/*
+!raw/programs/*/.gitkeep
+*.kit-new
