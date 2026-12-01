@@ -17,6 +17,12 @@ NO_SOURCES_OK = {"index", "log"}
 NO_INBOUND_OK = {"index", "log"}
 # pages that explain the [หลักสูตร] label itself (not program facts)
 LABEL_DOC_OK = {"confidence-levels", "source-hierarchy"}
+# CLAUDE.md §3.5 — variants that should not appear in page bodies
+NONSTANDARD = ["รายงานการประเมินตนเอง", "ปัญหาวิศวกรรมที่ซับซ้อน", "รับรองอย่างมีเงื่อนไข", "ผู้มีส่วนได้เสีย",
+               "สาขาควบคุม", "รูปแบบความรู้", "หลักสูตรเรา", "Exit meeting", "Knowledge profile", "Course portfolio", "ปฎิ"]
+TERM_DOC_OK = {"terminology-mapping", "glossary", "log", "index"}  # pages that discuss or quote the variants
+ALLOWED = {"confidence": {"high", "medium", "low"}, "priority": {"high", "medium", "low"},
+           "status": {"open", "partly", "resolved"}}
 
 
 def main() -> int:
@@ -73,6 +79,17 @@ def main() -> int:
                 inbound[target] += 1
         if len(out) < 2 and ptype not in NO_SOURCES_OK:
             warns["< 2 outgoing links"].append(str(rel))
+
+        for key, ok in ALLOWED.items():
+            if key in p.meta and p.meta[key] not in ok:
+                warns["frontmatter value not in schema"].append(f"{rel}: {key}: {p.meta[key]}")
+        if p.slug not in TERM_DOC_OK:
+            for n, line in enumerate(p.body.splitlines(), 1):
+                if "http" in line:
+                    continue
+                for term in NONSTANDARD:
+                    if term in line:
+                        warns["nonstandard term (CLAUDE.md 3.5)"].append(f"{rel}:{n}: {term}")
 
         # [ข้อกำหนด] must have a citation on its line or somewhere in its section
         section: list[str] = []

@@ -6,7 +6,7 @@ tags: [outcome, assessment, criterion-4]
 criteria: [3, 4]
 sources: [D01-TH น.58–59, D01-TH น.58, D01-TH น.59, D01-EN p.50, D01-EN pp.50–51, D01-EN p.51, D01-TH น.81–82, D01-TH น.82, D01-TH น.83, D01-EN p.72, D01-EN p.73, D01-TH น.60, D01-TH น.84, D01-EN p.52, D02-TH น.10, D02-EN p.14, D02-TH น.12, D03-TH น.1, D03-TH น.5–18, D03-EN pp.5–16, D03-TH น.19, D03-EN p.17, D04-TH น.8, D04-TH น.9, D04-TH น.10, D04-EN p.9, D04-EN p.10, D06-TH น.7, D06-EN p.8, D07 p.2, D09 น.1–5, D09 น.2, D09 น.3, D09 น.6, D09 น.6–10, D09 น.10, D09 น.10–13, D05-TH น.2, D05-EN p.2, D05-TH น.3–4, D05-EN p.3]
 confidence: medium
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # ข้อกำหนดการประเมินผลลัพธ์การศึกษา (PO)
@@ -124,7 +124,7 @@ D09 ระบุว่าไม่จำเป็นต้องประเม�
 - [[c3-po]] — เกณฑ์ข้อ 3 และรายการ PO 11 ข้อ
 - [[po-01]] … [[po-11]] — หน้ารายละเอียดของ PO แต่ละข้อ
 - [[capstone-design-project]] — ข้อกำหนดการประเมิน PO จาก Capstone (CAP-2, CAP-7, CAP-9)
-- [[assessment-concepts]] — นิยาม direct/indirect, embedded questions, rubric, PI
+- [[assessment-concepts]] — นิยาม direct/indirect, embedded questions, Rubric, PI
 - [[course-portfolio]] — ที่เก็บหลักฐานการประเมินที่ตรวจย้อนได้ (C4-7)
 - [[d03]] [[d04]] [[d09]] — แม่แบบตาราง รายการเอกสาร และแนวทางการประเมิน
 

@@ -6,6 +6,8 @@ argument-hint: "[โฟลเดอร์ wiki]  — ว่าง = โฟลเ
 
 # /tabee-wiki:tabee-update — อัปเดตความรู้กลางจาก plugin
 
+ความรู้กลาง = ชั้นแกนกลางและชั้นสาขาของ wiki รวม schema สคริปต์ และแม่แบบ ซึ่งแจกจ่ายมาใน kit (ชุดตั้งต้นของ plugin)
+
 kit รุ่นใหม่อยู่ที่ `${CLAUDE_PLUGIN_ROOT}/kit` wiki ที่จะอัปเดต: **$ARGUMENTS** (ว่าง = โฟลเดอร์ปัจจุบัน)
 
 ## 1. ตรวจ
