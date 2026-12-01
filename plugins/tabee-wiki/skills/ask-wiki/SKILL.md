@@ -1,6 +1,6 @@
 ---
 name: ask-wiki
-description: Answer a question about TABEE accreditation or the CPE program from the TABEE wiki, with labels and citations, and optionally save reusable answers (SER drafts, checklists, auditor questions, comparison tables) as new wiki pages. Use for any question about TABEE criteria, PO/TK, SER, evidence, process, timelines, or program readiness.
+description: Answer a question about TABEE accreditation, an engineering field, or a specific program from the TABEE wiki, with labels and citations, and optionally save reusable answers (SER drafts, checklists, auditor questions, comparison tables) as new wiki pages. Use for any question about TABEE criteria, PO/TK, SER, evidence, process, timelines, or program readiness.
 argument-hint: "<คำถาม>  — e.g. เกณฑ์ข้อ 4 ต้องมีหลักฐานอะไรบ้าง"
 ---
 
