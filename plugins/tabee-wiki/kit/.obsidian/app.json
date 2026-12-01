@@ -1,0 +1,9 @@
+{
+  "userIgnoreFilters": [
+    "raw/legacy/",
+    "scripts/"
+  ],
+  "alwaysUpdateLinks": true,
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest"
+}

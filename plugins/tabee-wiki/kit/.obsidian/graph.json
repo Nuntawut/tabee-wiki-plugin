@@ -1,0 +1,100 @@
+{
+  "collapse-filter": false,
+  "search": "path:wiki -path:wiki/index.md -path:wiki/log.md",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:wiki/topics",
+      "color": {
+        "a": 1,
+        "rgb": 3108831
+      }
+    },
+    {
+      "query": "path:wiki/criteria",
+      "color": {
+        "a": 1,
+        "rgb": 13649210
+      }
+    },
+    {
+      "query": "path:wiki/outcomes",
+      "color": {
+        "a": 1,
+        "rgb": 14715422
+      }
+    },
+    {
+      "query": "path:wiki/process",
+      "color": {
+        "a": 1,
+        "rgb": 2792820
+      }
+    },
+    {
+      "query": "path:wiki/evidence",
+      "color": {
+        "a": 1,
+        "rgb": 9065929
+      }
+    },
+    {
+      "query": "path:wiki/terms",
+      "color": {
+        "a": 1,
+        "rgb": 8026738
+      }
+    },
+    {
+      "query": "path:wiki/programs",
+      "color": {
+        "a": 1,
+        "rgb": 14037915
+      }
+    },
+    {
+      "query": "path:wiki/analyses",
+      "color": {
+        "a": 1,
+        "rgb": 5200853
+      }
+    },
+    {
+      "query": "path:wiki/gaps",
+      "color": {
+        "a": 1,
+        "rgb": 12096298
+      }
+    },
+    {
+      "query": "path:wiki/sources",
+      "color": {
+        "a": 1,
+        "rgb": 2792376
+      }
+    },
+    {
+      "query": "path:wiki/fields",
+      "color": {
+        "a": 1,
+        "rgb": 1021064
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": false,
+  "centerStrength": 0.5,
+  "repelStrength": 12,
+  "linkStrength": 1,
+  "linkDistance": 200,
+  "scale": 1.2348869945451746,
+  "close": false
+}

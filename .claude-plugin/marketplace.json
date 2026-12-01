@@ -1,0 +1,12 @@
+{
+  "name": "tabee-tools",
+  "owner": { "name": "TABEE Wiki maintainers" },
+  "description": "เครื่องมือเตรียมรับรองมาตรฐาน TABEE สำหรับหลักสูตรวิศวกรรมศาสตร์",
+  "plugins": [
+    {
+      "name": "tabee-wiki",
+      "source": "./plugins/tabee-wiki",
+      "description": "LLM Wiki สำหรับเตรียมรับรอง TABEE: ความรู้เกณฑ์ที่ตรวจกับเอกสารสภาวิศวกรแล้ว + skill ingest / ask / lint / new-program"
+    }
+  ]
+}
