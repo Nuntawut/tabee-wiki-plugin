@@ -1,10 +1,12 @@
 ---
 name: lint-wiki
-description: Health-check the TABEE-CPE wiki — run the lint script, then look for contradictions between pages, gaps that can be closed, stale pages and missing concept pages; fix the clear-cut issues, rebuild index and graph, log, and commit. Use when the user says "lint", "ตรวจ wiki", "เช็คความถูกต้อง", or after manual edits in Obsidian.
+description: Health-check the TABEE wiki — run the lint script, then look for contradictions between pages, gaps that can be closed, stale pages and missing concept pages; fix the clear-cut issues, rebuild index and graph, log, and commit. Use when the user says "lint", "ตรวจ wiki", "เช็คความถูกต้อง", or after manual edits in Obsidian.
 argument-hint: "[full]  — default is quick; 'full' also reads pages to find contradictions"
 ---
 
-# /lint-wiki — ตรวจสุขภาพ wiki
+# /tabee-wiki:lint-wiki — ตรวจสุขภาพ wiki
+
+> ใช้ในโฟลเดอร์ของ TABEE wiki (มี `CLAUDE.md` และ `wiki/`) ถ้าโฟลเดอร์ปัจจุบันไม่ใช่ ให้บอกผู้ใช้เปิด session ในโฟลเดอร์ wiki หรือสร้าง wiki ใหม่ก่อน (plugin: `/tabee-wiki:tabee-init`) แล้วหยุด
 
 ทำตาม `CLAUDE.md` ข้อ 6.3 โหมด: **$ARGUMENTS** (ว่าง = quick, `full` = ตรวจเชิงเนื้อหาด้วย)
 

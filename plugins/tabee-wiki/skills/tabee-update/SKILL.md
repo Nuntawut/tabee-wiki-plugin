@@ -18,7 +18,7 @@ kit รุ่นใหม่อยู่ที่ `${CLAUDE_PLUGIN_ROOT}/kit` wi
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/kit/scripts/kit_update.py" --kit "${CLAUDE_PLUGIN_ROOT}/kit" --project "<wiki>" --dry-run
 ```
-สรุปให้ผู้ใช้: ไฟล์ใหม่ • ไฟล์ที่จะอัปเดต • ไฟล์ที่ชนกับการแก้ในเครื่อง • ไฟล์ที่ kit เลิกใช้
+สรุปให้ผู้ใช้: `new` ไฟล์ใหม่ • `updated` ไฟล์ที่จะรับรุ่นใหม่ (ผู้ใช้ไม่ได้แก้) • `kept` ไฟล์ที่ผู้ใช้แก้และ kit ไม่ได้เปลี่ยน (คงของผู้ใช้) • `conflict` ไฟล์ที่ทั้งผู้ใช้และ kit แก้ (จะได้ไฟล์ `.kit-new`) • ไฟล์ที่ kit เลิกใช้
 
 ## 3. อัปเดตจริง
 ```bash

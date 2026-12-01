@@ -20,7 +20,7 @@
 
 ## ติดตั้ง
 
-ต้องมี [Claude Code](https://claude.com/claude-code), `python3` (3.9+) และ `git`
+ต้องมี [Claude Code](https://claude.com/claude-code), `python3` (3.9+) และ `git` • ถ้าจะให้ Claude อ่าน PDF แล้วเครื่องไม่มี `pdftoppm` ให้ติดตั้ง `python3 -m pip install pymupdf`
 
 ```
 /plugin marketplace add <owner>/<repo>
@@ -60,10 +60,10 @@ scripts/             lint, สร้างสารบัญ, กราฟ, เ�
 
 ## สำหรับผู้ดูแล plugin
 
-ความรู้ใน `plugins/tabee-wiki/kit/` สร้างจาก wiki ต้นฉบับด้วยสคริปต์ export ซึ่งตัดโฟลเดอร์หลักสูตรออก ล้าง log สร้างสารบัญใหม่ lint และตรวจข้อมูลส่วนตัวก่อนส่งออก
+ความรู้ใน `plugins/tabee-wiki/kit/` และ skill 4 ตัว (ingest, ask-wiki, lint-wiki, new-program) สร้างจาก wiki ต้นฉบับด้วยสคริปต์ export ซึ่งตัดโฟลเดอร์หลักสูตรออก ล้าง log สร้างสารบัญใหม่ lint และตรวจข้อมูลส่วนตัวก่อนส่งออก อย่าแก้ไฟล์เหล่านี้ใน repo นี้โดยตรง ให้แก้ที่ wiki ต้นฉบับแล้ว export ใหม่ ส่วน `tabee-init` และ `tabee-update` แก้ใน repo นี้
 
 ```bash
-python3 scripts/export_kit.py --dest <repo>/plugins/tabee-wiki/kit --version 1.0.1   # รันใน wiki ต้นฉบับ
+python3 scripts/export_kit.py --dest <repo>/plugins/tabee-wiki/kit --skills-dest <repo>/plugins/tabee-wiki/skills --version 1.0.1   # รันใน wiki ต้นฉบับ
 ```
 
 จากนั้นแก้ `version` ใน `plugins/tabee-wiki/.claude-plugin/plugin.json` ให้ตรงกัน (ถ้าไม่เปลี่ยน ผู้ใช้จะไม่ได้รับอัปเดต) ตรวจด้วย `claude plugin validate ./plugins/tabee-wiki` แล้ว commit และ push ผู้ใช้อัปเดตด้วย `/plugin marketplace update tabee-tools` แล้ว `/tabee-wiki:tabee-update` ในแต่ละ wiki

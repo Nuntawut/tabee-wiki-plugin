@@ -4,7 +4,9 @@ description: Add a new engineering program (e.g. EE, ME, CE, ChE, IE) to the TAB
 argument-hint: "<code> <ชื่อหลักสูตรภาษาไทย>  — e.g. ee วิศวกรรมไฟฟ้า"
 ---
 
-# /new-program — เพิ่มหลักสูตรเข้า wiki
+# /tabee-wiki:new-program — เพิ่มหลักสูตรเข้า wiki
+
+> ใช้ในโฟลเดอร์ของ TABEE wiki (มี `CLAUDE.md` และ `wiki/`) ถ้าโฟลเดอร์ปัจจุบันไม่ใช่ ให้บอกผู้ใช้เปิด session ในโฟลเดอร์ wiki หรือสร้าง wiki ใหม่ก่อน (plugin: `/tabee-wiki:tabee-init`) แล้วหยุด
 
 ทำตาม `CLAUDE.md` ข้อ 1–2.1 อาร์กิวเมนต์: **$ARGUMENTS**
 

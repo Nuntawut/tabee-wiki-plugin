@@ -1,6 +1,6 @@
 {
  "version": "1.0.0",
- "exported": "2026-12-01",
+ "exported": "2026-12-02",
  "files": {
   ".gitignore": "020a9ed3defb88ff7554af21aafb31732cba2bc5eb46c4099daf70134a026d85",
   ".obsidian/app.json": "575bea8b199977d857a1b36088940c26a3fafa878c97ad2e610242ef9bcea20f",
@@ -13,7 +13,7 @@
   "scripts/build_graph.py": "32d582105dcf181c01597b180084fab4a561921019cfe0ca7e55ad3c534397c4",
   "scripts/build_index.py": "c4e72d3f3a44138a0c1cf71b632b9e1d49ffb0db79bfb33fcea89fe761f9115f",
   "scripts/fetch_pdfs.py": "0ba841cd42c9de7836289291abefc6e6a262ab4e89ee9dea944cb82bbd1fb1a0",
-  "scripts/kit_update.py": "ba4e0ee13d2cfb386dfb479e068e0971f9a741294092bd64bd42e8a23b207001",
+  "scripts/kit_update.py": "42285ed3e071a10573b1237e715eb8eb82b8b2571d5b74bc7f77d01699040b17",
   "scripts/lint.py": "e6895c91d3283e168e895e810bd226982909dfa0534c76d3446398a7c1ade1d8",
   "scripts/new_program.py": "7804afbb1ebca033eaa4e34ad4c6ca7eb6d793a39f6215387f9fcf2e07e44166",
   "scripts/wikilib.py": "24772dc26941abcb3851be8873029984a6b967525b798d47759a89bfb423b8a3",
@@ -73,8 +73,8 @@
   "wiki/gaps/g-26.md": "85b7ce6aeb8d38b29e3dc39ae4074ac57e9210094a9e32b28efcc478d19b53b4",
   "wiki/gaps/g-27.md": "f99238534a49da67b98c0a5e6318751aaeca09b37b392d6060ee735a62d43e61",
   "wiki/gaps/open-questions.md": "dde3a64b95f8a3a543a7f90c75d4c66ab547ee989a9823821c98fa07a0c6ac80",
-  "wiki/index.md": "7c328bac1e78685951cb07810e72fce4a62b8dd434fa5c594ca2977cbeea2809",
-  "wiki/log.md": "407b0af6831da326cb2e90602903208904a753c734d6c8ce7895c550648f2e55",
+  "wiki/index.md": "1a192349b7290414871afadae55d8e17bb47b89d3099d093ff36b1f9cf0d18e2",
+  "wiki/log.md": "e09e4914faff66e3fe51023221aaa7821e9924672a6417644b5634c72b178e5c",
   "wiki/outcomes/complex-engineering-problem.md": "b1f9d2d0771a0122cf1fe5a828aa8515d0b93ce8faae307b0525fec25c9a24b7",
   "wiki/outcomes/po-01.md": "31a20cde28e50e3d6370eced87ef9f59ddbf4feb3dbd99ac69e6597488944590",
   "wiki/outcomes/po-02.md": "faf462436d4e1339b1b18a91fcba26aa471030a2077545401f27033f3ae8c34d",

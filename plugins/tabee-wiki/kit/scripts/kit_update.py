@@ -8,7 +8,8 @@ Rules per file in the kit manifest:
   * not in project            → copy (new page/script)
   * identical to kit          → nothing to do
   * unchanged since install   → overwrite with the kit version
-  * edited locally            → keep yours, write the kit version next to it as <file>.kit-new
+  * edited locally, kit same  → keep yours
+  * edited locally AND in kit → keep yours, write the kit version next to it as <file>.kit-new
 Never touched: wiki/programs/<code>/, wiki/log.md (an entry is appended), raw/ documents of programs.
 The baseline (hashes at install/update) lives in .tabee-kit/manifest.json.
 """
@@ -25,6 +26,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent  # overridden by --project
 SKIP = {"wiki/log.md", "wiki/index.md", "wiki/programs/programs-overview.md"}
+# settings the user or Obsidian rewrites — never raise a conflict for these
+LOCAL_CONFIG = (".obsidian/", ".gitignore")
 
 
 def sha(p: Path) -> str:
@@ -49,7 +52,7 @@ def main() -> int:
     if kit_manifest["version"] == base.get("version"):
         print(f"already at kit version {base['version']}")
     new_base = dict(base.get("files", {}))
-    report = {"new": [], "updated": [], "conflict": [], "same": [], "skipped": []}
+    report = {"new": [], "updated": [], "conflict": [], "kept": [], "same": [], "skipped": []}
 
     for rel, ksha in sorted(kit_manifest["files"].items()):
         if rel in SKIP or rel.startswith(".tabee-kit/"):
@@ -63,25 +66,29 @@ def main() -> int:
                 shutil.copy2(src, dst)
             new_base[rel] = ksha
             continue
-        psha = sha(dst)
-        if psha == ksha:
+        psha, bsha = sha(dst), base.get("files", {}).get(rel)
+        if psha == ksha:                      # already identical
             report["same"].append(rel)
             new_base[rel] = ksha
-        elif psha == base.get("files", {}).get(rel):
+        elif psha == bsha:                    # untouched locally, kit changed → take kit
             report["updated"].append(rel)
             if not a.dry_run:
                 shutil.copy2(src, dst)
             new_base[rel] = ksha
-        else:
+        elif ksha == bsha or rel.startswith(LOCAL_CONFIG):
+            report["kept"].append(rel)        # edited locally, kit unchanged → keep yours
+        else:                                 # both changed → let the user merge
             report["conflict"].append(rel)
             if not a.dry_run:
                 shutil.copy2(src, dst.with_name(dst.name + ".kit-new"))
+            new_base[rel] = ksha              # next update compares against this kit version
 
     removed = sorted(set(base.get("files", {})) - set(kit_manifest["files"]))
     for k in ("new", "updated", "conflict"):
         print(f"{k:9} {len(report[k])}")
         for r in report[k]:
             print(f"   {r}")
+    print(f"kept      {len(report['kept'])}  (edited locally, kit unchanged)")
     print(f"same      {len(report['same'])}")
     if removed:
         print("removed from kit (left in place, review manually):")

@@ -1,10 +1,12 @@
 ---
 name: ingest
-description: Ingest a new source file from raw/ into the TABEE-CPE wiki — read it, update every affected wiki page, open/close gaps, rebuild index and graph, lint, log, commit. Use when the user says "ingest", "เพิ่มแหล่ง", "อ่านไฟล์นี้เข้า wiki", or drops a PDF/web page/program document into raw/.
+description: Ingest a new source file from raw/ into the TABEE wiki — read it, update every affected wiki page, open/close gaps, rebuild index and graph, lint, log, commit. Use when the user says "ingest", "เพิ่มแหล่ง", "อ่านไฟล์นี้เข้า wiki", or drops a PDF/web page/program document into raw/.
 argument-hint: "<path in raw/> [more paths]  — e.g. raw/pdf/D01-TH.pdf"
 ---
 
-# /ingest — เพิ่มแหล่งข้อมูลเข้า wiki
+# /tabee-wiki:ingest — เพิ่มแหล่งข้อมูลเข้า wiki
+
+> ใช้ในโฟลเดอร์ของ TABEE wiki (มี `CLAUDE.md` และ `wiki/`) ถ้าโฟลเดอร์ปัจจุบันไม่ใช่ ให้บอกผู้ใช้เปิด session ในโฟลเดอร์ wiki หรือสร้าง wiki ใหม่ก่อน (plugin: `/tabee-wiki:tabee-init`) แล้วหยุด
 
 ทำตาม `CLAUDE.md` ข้อ 3–6 ทุกข้อ skill นี้เป็นขั้นตอนละเอียดของข้อ 6.1
 
@@ -23,7 +25,7 @@ argument-hint: "<path in raw/> [more paths]  — e.g. raw/pdf/D01-TH.pdf"
 
 ## 2. อ่านให้ครบ
 - PDF: ใช้ Read ทีละ ≤ 20 หน้า (`pages: "1-20"`) จนจบไฟล์ จดเลขหน้า**ที่พิมพ์ในเอกสาร** แยกจากเลขหน้า PDF (วิธีแปลงอยู่ใน [[source-hierarchy]])
-- ถ้า Read เปิด PDF ไม่ได้ (เครื่องนี้ไม่มี `pdftoppm`) ให้สกัดข้อความด้วย PyMuPDF ซึ่งติดตั้งไว้แล้ว: `python3 -c "import pymupdf,sys; d=pymupdf.open(sys.argv[1]); [print(f'=== PDF {i+1}\n'+d[i].get_text()) for i in range(int(sys.argv[2])-1,int(sys.argv[3]))]" raw/pdf/D01-TH.pdf 1 20` หน้าที่เป็นภาพสแกน (เช่น ผนวก 6–7 ของ D01-TH) หรือมีตารางซับซ้อน ให้ render เป็นภาพแล้วเปิดด้วย Read: `d[i].get_pixmap(dpi=110).save('<scratchpad>/p.png')`
+- ถ้า Read เปิด PDF ไม่ได้ (เครื่องไม่มี `pdftoppm`) ให้สกัดข้อความด้วย PyMuPDF (ถ้ายังไม่มี ให้ขอผู้ใช้ก่อนติดตั้งด้วย `python3 -m pip install pymupdf`): `python3 -c "import pymupdf,sys; d=pymupdf.open(sys.argv[1]); [print(f'=== PDF {i+1}\n'+d[i].get_text()) for i in range(int(sys.argv[2])-1,int(sys.argv[3]))]" raw/pdf/D01-TH.pdf 1 20` หน้าที่เป็นภาพสแกน (เช่น ผนวก 6–7 ของ D01-TH) หรือมีตารางซับซ้อน ให้ render เป็นภาพแล้วเปิดด้วย Read: `d[i].get_pixmap(dpi=110).save('<scratchpad>/p.png')`
 - เลขหน้าที่ตรวจแล้ว: D01-TH พิมพ์ = PDF − 8 • D01-EN พิมพ์ = PDF − 7 • D02-EN ไม่มีเลขหน้าพิมพ์ (อ้างเลขหน้า PDF) • ไฟล์อื่นเลขพิมพ์ = เลข PDF
 - ไฟล์ยาวมาก (> 60 หน้า): แบ่งอ่านเป็นช่วงบท อาจใช้ subagent อ่านขนานกันได้ แต่ให้ subagent **รายงานสาระพร้อมเลขหน้าเท่านั้น ห้ามเขียนไฟล์** แล้วเขียน wiki เองคนเดียว
 - ข้อความไทยที่สกัดจาก PDF อาจมีอักขระตกหล่น ให้ถอดความ ไม่ยกคำต่อคำ

@@ -26,7 +26,7 @@ updated: 2026-12-01
 
 <!-- AUTO-INDEX:START -->
 
-_สร้างอัตโนมัติด้วย `scripts/build_index.py` เมื่อ 2026-12-01 — 123 หน้า_
+_สร้างอัตโนมัติด้วย `scripts/build_index.py` เมื่อ 2026-12-02 — 123 หน้า_
 
 ## ภาพรวม (topics)
 
