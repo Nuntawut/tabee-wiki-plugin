@@ -1,12 +1,20 @@
 ---
 name: ask-wiki
-description: Answer a question about TABEE accreditation, an engineering field, or a specific program from the TABEE wiki, with labels and citations, and optionally save reusable answers (SER drafts, checklists, auditor questions, comparison tables) as new wiki pages. Use for any question about TABEE criteria, PO/TK, SER, evidence, process, timelines, or program readiness.
+description: Answer a question about TABEE accreditation, an engineering field, or a specific program from the TABEE wiki, with labels and citations, and optionally save reusable answers (SER drafts, checklists, auditor questions, comparison tables) as new wiki pages. Use only when the current folder is a TABEE wiki (has CLAUDE.md and wiki/) and the user asks about TABEE criteria, PO/TK, SER, evidence, process, timelines, or a program's readiness.
 argument-hint: "<คำถาม>  — e.g. เกณฑ์ข้อ 4 ต้องมีหลักฐานอะไรบ้าง"
+allowed-tools:
+  - Bash(python3 scripts/lint.py *)
+  - Bash(python3 scripts/build_index.py *)
+  - Bash(python3 scripts/build_graph.py *)
+  - Bash(git status *)
+  - Bash(git log *)
+  - Bash(git add *)
+  - Bash(git commit *)
 ---
 
 # /tabee-wiki:ask-wiki — ถาม wiki
 
-> ใช้ในโฟลเดอร์ของ TABEE wiki (มี `CLAUDE.md` และ `wiki/`) ถ้าโฟลเดอร์ปัจจุบันไม่ใช่ ให้บอกผู้ใช้เปิด session ในโฟลเดอร์ wiki หรือสร้าง wiki ใหม่ก่อน (plugin: `/tabee-wiki:tabee-init`) แล้วหยุด
+> ใช้ในโฟลเดอร์ของ TABEE wiki (มี `CLAUDE.md` และ `wiki/`) ถ้าโฟลเดอร์ปัจจุบันไม่ใช่ ให้บอกผู้ใช้เปิด session ในโฟลเดอร์ wiki หรือสร้าง wiki ใหม่ก่อน (plugin: `/tabee-wiki:setup`) แล้วหยุด
 
 ทำตาม `CLAUDE.md` ข้อ 6.2 คำถาม: **$ARGUMENTS**
 

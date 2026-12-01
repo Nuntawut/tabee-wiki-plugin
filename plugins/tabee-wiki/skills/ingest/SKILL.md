@@ -1,14 +1,22 @@
 ---
 name: ingest
-description: Ingest a new source file from raw/ into the TABEE wiki — read it, update every affected wiki page, open/close gaps, rebuild index and graph, lint, log, commit. Use when the user says "ingest", "เพิ่มแหล่ง", "อ่านไฟล์นี้เข้า wiki", or drops a PDF/web page/program document into raw/.
+description: Ingest a new source file from raw/ into the TABEE wiki — read it, update every affected wiki page, open/close gaps, rebuild index and graph, lint, log, commit. Use only inside a TABEE wiki folder (CLAUDE.md and wiki/), when the user says "ingest", "เพิ่มแหล่ง", "อ่านไฟล์นี้เข้า wiki", or drops a PDF/web page/program document into raw/.
 argument-hint: "<path in raw/> [more paths]  — e.g. raw/pdf/D01-TH.pdf"
+allowed-tools:
+  - Bash(python3 scripts/lint.py *)
+  - Bash(python3 scripts/build_index.py *)
+  - Bash(python3 scripts/build_graph.py *)
+  - Bash(git status *)
+  - Bash(git log *)
+  - Bash(git add *)
+  - Bash(git commit *)
 ---
 
 # /tabee-wiki:ingest — เพิ่มแหล่งข้อมูลเข้า wiki
 
-> ใช้ในโฟลเดอร์ของ TABEE wiki (มี `CLAUDE.md` และ `wiki/`) ถ้าโฟลเดอร์ปัจจุบันไม่ใช่ ให้บอกผู้ใช้เปิด session ในโฟลเดอร์ wiki หรือสร้าง wiki ใหม่ก่อน (plugin: `/tabee-wiki:tabee-init`) แล้วหยุด
+> ใช้ในโฟลเดอร์ของ TABEE wiki (มี `CLAUDE.md` และ `wiki/`) ถ้าโฟลเดอร์ปัจจุบันไม่ใช่ ให้บอกผู้ใช้เปิด session ในโฟลเดอร์ wiki หรือสร้าง wiki ใหม่ก่อน (plugin: `/tabee-wiki:setup`) แล้วหยุด
 
-ทำตาม `CLAUDE.md` ข้อ 3–6 ทุกข้อ skill นี้เป็นขั้นตอนละเอียดของข้อ 6.1
+กติกาของ wiki (ชั้น ป้ายกำกับ รหัสอ้างอิง คำมาตรฐาน ข้อมูลส่วนบุคคล) อยู่ใน `CLAUDE.md` ข้อ 1–5 และผลที่ต้องได้อยู่ในข้อ 6.1 skill นี้คือขั้นตอน
 
 ไฟล์ที่จะ ingest: **$ARGUMENTS**
 
@@ -29,8 +37,21 @@ argument-hint: "<path in raw/> [more paths]  — e.g. raw/pdf/D01-TH.pdf"
 - PDF: ใช้ Read ทีละ ≤ 20 หน้า (`pages: "1-20"`) จนจบไฟล์ จดเลขหน้า**ที่พิมพ์ในเอกสาร** แยกจากเลขหน้า PDF (วิธีแปลงอยู่ใน [[source-hierarchy]])
 - ถ้า Read เปิด PDF ไม่ได้ (เครื่องไม่มี `pdftoppm`) ให้สกัดข้อความด้วย PyMuPDF (ถ้ายังไม่มี ให้ขอผู้ใช้ก่อนติดตั้งด้วย `python3 -m pip install pymupdf`): `python3 -c "import pymupdf,sys; d=pymupdf.open(sys.argv[1]); [print(f'=== PDF {i+1}\n'+d[i].get_text()) for i in range(int(sys.argv[2])-1,int(sys.argv[3]))]" raw/pdf/D01-TH.pdf 1 20` หน้าที่เป็นภาพสแกน (เช่น ผนวก 6–7 ของ D01-TH) หรือมีตารางซับซ้อน ให้ render เป็นภาพแล้วเปิดด้วย Read: `d[i].get_pixmap(dpi=110).save('<scratchpad>/p.png')`
 - เลขหน้าที่ตรวจแล้ว: D01-TH พิมพ์ = PDF − 8 • D01-EN พิมพ์ = PDF − 7 • D02-EN ไม่มีเลขหน้าพิมพ์ (อ้างเลขหน้า PDF) • ไฟล์อื่นเลขพิมพ์ = เลข PDF
-- ไฟล์ยาวมาก (> 60 หน้า): แบ่งอ่านเป็นช่วงบท อาจใช้ subagent อ่านขนานกันได้ แต่ให้ subagent **รายงานสาระพร้อมเลขหน้าเท่านั้น ห้ามเขียนไฟล์** แล้วเขียน wiki เองคนเดียว
+- เอกสารยาว (> 40 หน้า) หรือเอกสารที่ wiki อ้างอยู่แล้วหลายสิบจุด: ใช้วิธี "อ่านเทียบก่อน เขียนทีหลัง" ในหัวข้อ 2.1 และ ingest ครั้งละไฟล์เดียวต่อ session
 - ข้อความไทยที่สกัดจาก PDF อาจมีอักขระตกหล่น ให้ถอดความ ไม่ยกคำต่อคำ
+
+### 2.1 เอกสารยาว: อ่านเทียบก่อน เขียนทีหลัง
+วิธีนี้จับเลขหน้าผิด ป้ายผิด และข้อขัดแย้งได้มากกว่าการอ่านไปแก้ไป
+1. **แบ่งช่วง** ตามบทหรือผนวก ช่วงละไม่เกิน ~40 หน้า
+2. **ตัวอ่าน** (subagent ช่วงละตัว ทำขนานกันได้ อ่านอย่างเดียว ห้ามแก้ wiki): อ่านทุกหน้าในช่วง หาทุกจุดที่ wiki อ้างเอกสารนี้ในช่วงนั้น (`grep -rn "<รหัส>" wiki/`) แล้วเขียนผลลงไฟล์ในโฟลเดอร์ชั่วคราว (นอก `wiki/` และ `raw/`) ตามหัวข้อ
+   - A. ตรวจการอ้างอิงทีละจุด: `ไฟล์:บรรทัด` | อ้างว่า | ผล (ถูก / เลขหน้าผิด / สาระผิด / ป้ายผิด / ตรวจไม่ได้) | ที่ถูกคือ
+   - B. ข้อเท็จจริงที่ wiki ยังไม่มี พร้อมป้าย รหัสอ้างอิง และหน้าที่ควรไปอยู่
+   - C. หลักฐานต่อหน้า gap ที่เปิดอยู่ (ปิดได้ / ตอบบางส่วน / ไม่เปลี่ยน)
+   - D. ข้อขัดแย้งใหม่กับ wiki หรือกับเอกสารอื่น
+   - E. เมทาดาทาของเอกสาร (ชื่อ เลขที่ วันที่ จำนวนหน้า วิธีนับเลขหน้า)
+3. **ตัดสินเรื่องที่กระทบหลายหน้าก่อนเขียน** เช่น ป้ายของข้อความที่พบซ้ำหลายหน้า หน้า gap ใหม่ที่จะเปิด (กำหนดเลข g-NN ไว้ก่อนเพื่อให้ทุกหน้าลิงก์ตรงกัน) แล้วสรุปให้ผู้ใช้ตามข้อ 3
+4. **เขียน** จากไฟล์ผลของตัวอ่าน ถ้าใช้ตัวเขียนหลายตัวพร้อมกัน ให้แบ่งตามโฟลเดอร์ของ `wiki/` ห้ามสองตัวแก้ไฟล์เดียวกัน และห้ามตัวใดแตะ `index.md` กับ `log.md`
+5. **ตรวจปิดท้ายด้วยตัวเอง**: lint แล้วค้นข้อความสำคัญที่ถูกแก้ (ตัวเลข ระยะเวลา เงื่อนไข) ว่าทุกหน้าตรงกัน ไม่เชื่อรายงานของ subagent โดยไม่ตรวจ
 
 ## 3. สรุปให้ผู้ใช้ก่อนแก้
 แสดงสั้น ๆ: สาระสำคัญ 5–10 ข้อ • หน้าที่จะสร้าง/แก้ • ข้อขัดแย้งกับ wiki เดิม • gap ที่น่าจะปิดได้ จากนั้นดำเนินการต่อ เว้นแต่ผู้ใช้สั่งให้รอ

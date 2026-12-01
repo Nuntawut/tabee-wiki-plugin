@@ -84,16 +84,15 @@ def main() -> int:
             new_base[rel] = ksha              # next update compares against this kit version
 
     removed = sorted(set(base.get("files", {})) - set(kit_manifest["files"]))
-    for k in ("new", "updated", "conflict"):
+    for k in ("new", "updated", "conflict", "kept"):
         print(f"{k:9} {len(report[k])}")
         for r in report[k]:
             print(f"   {r}")
-    print(f"kept      {len(report['kept'])}  (edited locally, kit unchanged)")
     print(f"same      {len(report['same'])}")
-    if removed:
-        print("removed from kit (left in place, review manually):")
-        for r in removed:
-            print(f"   {r}")
+    print(f"removed   {len(removed)}  (no longer in kit; left in place, review manually)")
+    for r in removed:
+        print(f"   {r}")
+    print("legend: kept = edited locally and unchanged in kit (yours is kept)")
     if a.dry_run:
         print("\n(dry run — nothing written)")
         return 0

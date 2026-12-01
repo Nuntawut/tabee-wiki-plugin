@@ -1,12 +1,21 @@
 ---
 name: new-program
-description: Add a new engineering program (e.g. EE, ME, CE, ChE, IE) to the TABEE wiki — create wiki/programs/<code>/ (profile + readiness) and raw/programs/<code>/ from templates, link it to its engineering field page, register it in programs-overview, check the TABEE accredited list, log and commit. Use when the user says "เพิ่มหลักสูตร", "new program", "ทำของสาขา…ด้วย", or wants to use the wiki for another program.
+description: Add a new engineering program (e.g. EE, ME, CE, ChE, IE) to the TABEE wiki — create wiki/programs/<code>/ (profile + readiness) and raw/programs/<code>/ from templates, link it to its engineering field page, register it in programs-overview, check the TABEE accredited list, log and commit. Use only inside a TABEE wiki folder (CLAUDE.md and wiki/), when the user says "เพิ่มหลักสูตร", "new program", "ทำของสาขา…ด้วย", or wants to use the wiki for another program.
 argument-hint: "<code> <ชื่อหลักสูตรภาษาไทย>  — e.g. ee วิศวกรรมไฟฟ้า"
+allowed-tools:
+  - Bash(python3 scripts/lint.py *)
+  - Bash(python3 scripts/build_index.py *)
+  - Bash(python3 scripts/build_graph.py *)
+  - Bash(git status *)
+  - Bash(git log *)
+  - Bash(git add *)
+  - Bash(git commit *)
+  - Bash(python3 scripts/new_program.py *)
 ---
 
 # /tabee-wiki:new-program — เพิ่มหลักสูตรเข้า wiki
 
-> ใช้ในโฟลเดอร์ของ TABEE wiki (มี `CLAUDE.md` และ `wiki/`) ถ้าโฟลเดอร์ปัจจุบันไม่ใช่ ให้บอกผู้ใช้เปิด session ในโฟลเดอร์ wiki หรือสร้าง wiki ใหม่ก่อน (plugin: `/tabee-wiki:tabee-init`) แล้วหยุด
+> ใช้ในโฟลเดอร์ของ TABEE wiki (มี `CLAUDE.md` และ `wiki/`) ถ้าโฟลเดอร์ปัจจุบันไม่ใช่ ให้บอกผู้ใช้เปิด session ในโฟลเดอร์ wiki หรือสร้าง wiki ใหม่ก่อน (plugin: `/tabee-wiki:setup`) แล้วหยุด
 
 ทำตาม `CLAUDE.md` ข้อ 1–2.1 อาร์กิวเมนต์: **$ARGUMENTS**
 

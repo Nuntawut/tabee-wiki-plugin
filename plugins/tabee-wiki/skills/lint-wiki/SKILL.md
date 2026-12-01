@@ -1,14 +1,22 @@
 ---
 name: lint-wiki
-description: Health-check the TABEE wiki — run the lint script, then look for contradictions between pages, gaps that can be closed, stale pages and missing concept pages; fix the clear-cut issues, rebuild index and graph, log, and commit. Use when the user says "lint", "ตรวจ wiki", "เช็คความถูกต้อง", or after manual edits in Obsidian.
-argument-hint: "[full]  — default is quick; 'full' also reads pages to find contradictions"
+description: Health-check the TABEE wiki — run the lint script, then look for contradictions between pages, gaps that can be closed, stale pages and missing concept pages; fix the clear-cut issues, rebuild index and graph, log, and commit. Use only inside a TABEE wiki folder (CLAUDE.md and wiki/), when the user says "lint", "ตรวจ wiki", "เช็คความถูกต้อง", or after manual edits in Obsidian.
+argument-hint: "[full [ขอบเขต]]  — ว่าง = quick • full = ตรวจเนื้อหาทั้ง wiki • full criteria หรือ full programs/ee = เฉพาะส่วนนั้น"
+allowed-tools:
+  - Bash(python3 scripts/lint.py *)
+  - Bash(python3 scripts/build_index.py *)
+  - Bash(python3 scripts/build_graph.py *)
+  - Bash(git status *)
+  - Bash(git log *)
+  - Bash(git add *)
+  - Bash(git commit *)
 ---
 
 # /tabee-wiki:lint-wiki — ตรวจสุขภาพ wiki
 
-> ใช้ในโฟลเดอร์ของ TABEE wiki (มี `CLAUDE.md` และ `wiki/`) ถ้าโฟลเดอร์ปัจจุบันไม่ใช่ ให้บอกผู้ใช้เปิด session ในโฟลเดอร์ wiki หรือสร้าง wiki ใหม่ก่อน (plugin: `/tabee-wiki:tabee-init`) แล้วหยุด
+> ใช้ในโฟลเดอร์ของ TABEE wiki (มี `CLAUDE.md` และ `wiki/`) ถ้าโฟลเดอร์ปัจจุบันไม่ใช่ ให้บอกผู้ใช้เปิด session ในโฟลเดอร์ wiki หรือสร้าง wiki ใหม่ก่อน (plugin: `/tabee-wiki:setup`) แล้วหยุด
 
-ทำตาม `CLAUDE.md` ข้อ 6.3 อาร์กิวเมนต์: **$ARGUMENTS** — ถ้าคำแรกคือ `full` ให้ตรวจเชิงเนื้อหาด้วย นอกนั้น (รวมถึงว่าง) เป็นโหมด quick ข้อความที่เหลือเป็นคำสั่งเพิ่มเติมของผู้ใช้
+ทำตาม `CLAUDE.md` ข้อ 6.3 อาร์กิวเมนต์: **$ARGUMENTS** — ถ้าคำแรกคือ `full` ให้ตรวจเชิงเนื้อหาด้วย นอกนั้น (รวมถึงว่าง) เป็นโหมด quick • คำที่สองหลัง `full` (ถ้ามี) คือขอบเขต: ชื่อโฟลเดอร์ใน `wiki/` (เช่น `criteria`, `gaps`, `programs/ee`) หรือชื่อหน้า (เช่น `g-04`) ถ้าไม่ระบุ ตรวจทั้ง wiki • ข้อความที่เหลือเป็นคำสั่งเพิ่มเติมของผู้ใช้
 
 ก่อนเริ่ม: `git status --short` ถ้ามีงานค้างที่ยังไม่ commit ให้ commit แยกก่อน (`git add -A && git commit -m "checkpoint: before lint"`) เพื่อไม่ให้งานของผู้ใช้ปนกับ commit ของ lint
 
@@ -21,7 +29,7 @@ python3 scripts/lint.py
 - **คำเตือน**: แก้ที่ชัดเจน (คำที่ไม่ใช่คำมาตรฐาน → เปลี่ยนเป็นคำในตาราง `CLAUDE.md` ข้อ 3.5 • ค่า frontmatter นอก schema → แก้ให้ตรง • หน้ากำพร้า → เพิ่มลิงก์เข้าจากหน้าที่เกี่ยวข้อง • ลิงก์ออก < 2 → เพิ่ม `## ความเชื่อมโยง` • title ≠ H1 → ทำให้ตรงกัน)
 
 ## 2. ตรวจเชิงเนื้อหา (โหมด `full`)
-อ่านแล้วเทียบ อย่าเดา:
+อ่านเฉพาะหน้าในขอบเขต และหน้าที่หน้าเหล่านั้นลิงก์ถึงเท่าที่ต้องใช้เทียบ ตรวจทั้ง wiki กินบริบทมาก ถ้าเกิน ~40 หน้าให้แบ่งทำทีละโฟลเดอร์ (ใช้ subagent อ่านขนานได้ โดยให้รายงานสิ่งที่พบพร้อมไฟล์และบรรทัด ไม่แก้ไฟล์เอง) อ่านแล้วเทียบ อย่าเดา:
 1. **ตัวเลขขัดกัน**: เทียบ [[key-numbers]] กับหน้าที่มีตัวเลขเดียวกัน (หน่วยกิต 120/30/45 จำนวนการประเมิน PO กำหนดเวลา ค่าธรรมเนียม ระยะเวลารับรอง) ใช้ `grep -rn "<ตัวเลข>" wiki/`
 2. **ป้ายกำกับผิด**: [ข้อกำหนด] ที่ไม่มีเลขหน้า • ข้อความ "ควร/พึง/should" ที่ติดป้าย [ข้อกำหนด] • ข้อความที่ไม่มีคำบังคับแต่ติด [ข้อกำหนด]
 3. **การรั่วข้ามชั้น**: ข้อมูลหรือตัวอย่างของหลักสูตร/สาขาใดสาขาหนึ่งในหน้าแกนกลาง (สคริปต์ตรวจลิงก์และป้าย [หลักสูตร] ให้แล้ว ให้อ่านหาถ้อยคำเช่น "หลักสูตรเรา" ด้วย) • หน้าของหลักสูตรที่ไม่อยู่ในตาราง [[programs-overview]]

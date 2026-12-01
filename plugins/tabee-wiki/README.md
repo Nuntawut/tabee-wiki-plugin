@@ -11,12 +11,12 @@
 
 | คำสั่ง | ทำอะไร |
 |---|---|
-| `/tabee-wiki:tabee-init` | สร้าง wiki ใหม่ในโฟลเดอร์ ตั้ง git ดาวน์โหลด PDF (ถามก่อน) และเพิ่มหลักสูตรแรก |
+| `/tabee-wiki:setup` | สร้าง wiki ใหม่ในโฟลเดอร์ ตั้ง git ดาวน์โหลด PDF (ถามก่อน) และเพิ่มหลักสูตรแรก |
 | `/tabee-wiki:new-program <code> <ชื่อ>` | เพิ่มหลักสูตร เช่น `/tabee-wiki:new-program ee วิศวกรรมไฟฟ้า` |
 | `/tabee-wiki:ingest <ไฟล์>` | อ่านเอกสาร (PDF, มคอ., รายงานการประชุม, ผลประเมิน PO) แล้วอัปเดตทุกหน้าที่เกี่ยวข้อง |
 | `/tabee-wiki:ask-wiki <คำถาม>` | ถาม-ตอบพร้อมแหล่งอ้าง บันทึกคำตอบที่ใช้ซ้ำได้เป็นหน้าใหม่ |
 | `/tabee-wiki:lint-wiki [full]` | ตรวจลิงก์เสีย ป้ายผิด ข้อมูลขัดกัน และการปนข้อมูลข้ามหลักสูตร |
-| `/tabee-wiki:tabee-update` | รับความรู้กลาง (แกนกลางและชั้นสาขา) รุ่นใหม่จาก plugin โดยไม่ทับหน้าของหลักสูตรหรือสิ่งที่แก้เอง |
+| `/tabee-wiki:update` | รับความรู้กลาง (แกนกลางและชั้นสาขา) รุ่นใหม่จาก plugin โดยไม่ทับหน้าของหลักสูตรหรือสิ่งที่แก้เอง |
 
 ## ติดตั้ง
 
@@ -33,7 +33,7 @@
 
 ## เริ่มใช้
 
-1. สร้างโฟลเดอร์ว่าง เปิด Claude Code ในโฟลเดอร์นั้น แล้วพิมพ์ `/tabee-wiki:tabee-init`
+1. สร้างโฟลเดอร์ว่าง เปิด Claude Code ในโฟลเดอร์นั้น แล้วพิมพ์ `/tabee-wiki:setup`
 2. เปิด session ใหม่ในโฟลเดอร์เดิม (เพื่อให้ Claude โหลดกติกาใน `CLAUDE.md`)
 3. วางเอกสารของหลักสูตรใน `raw/programs/<code>/` แล้วใช้ `/tabee-wiki:ingest` ทีละไฟล์
 4. ถามได้เลย เช่น `/tabee-wiki:ask-wiki เกณฑ์ข้อ 4 ต้องเตรียมหลักฐานอะไร`
@@ -56,18 +56,19 @@ scripts/             lint, สร้างสารบัญ, กราฟ, เ�
 - **ไม่ใช่เอกสารทางการ** ของสภาวิศวกร wiki เป็นการถอดความพร้อมเลขหน้า ก่อนอ้างอิงใน SER ให้เปิดต้นฉบับตามเลขหน้าเสมอ และตรวจหน้า gap ของเรื่องนั้น
 - **PDF ของสภาวิศวกรไม่ได้แนบมากับ plugin** สคริปต์ดาวน์โหลดจากเว็บไซต์สภาวิศวกรโดยตรงพร้อมตรวจ checksum
 - **เอกสารของหลักสูตรไม่ถูกเก็บใน git** โฟลเดอร์ `raw/programs/` อยู่ใน `.gitignore` เพราะอาจมีข้อมูลส่วนบุคคล ให้สำรองเอง ส่วนหน้า wiki ของหลักสูตร (`wiki/programs/`) อยู่ใน git และถูกกำหนดให้เก็บเฉพาะผลรวม ไม่เก็บชื่อหรือคะแนนรายบุคคล ถ้า push ขึ้น GitHub ก็ยังควรตั้ง repo เป็น private
+- **คำสั่งที่ skill รันได้โดยไม่ถามซ้ำ** ระหว่างที่ skill ทำงาน: สคริปต์ของ wiki (`scripts/lint.py`, `build_index.py`, `build_graph.py`, `new_program.py`, `kit_update.py`), `git status/log/add/commit` และการคัดลอก kit ตอน setup คำสั่งอื่น รวมถึงการดาวน์โหลด PDF ยังถามตามปกติ
 - **ยังไม่ได้ทดสอบบน Windows** คำสั่งใช้ `python3` ถ้าเครื่องมีแต่ `python` skill จะสลับให้
 - เอกสารบางฉบับมีข้อความขัดกัน (เช่น เงื่อนไขผลการรับรอง กำหนดส่ง Course Portfolio) ดู `wiki/gaps/open-questions.md`
 
 ## สำหรับผู้ดูแล plugin
 
-ความรู้ใน `plugins/tabee-wiki/kit/` และ skill 4 ตัว (ingest, ask-wiki, lint-wiki, new-program) สร้างจาก wiki ต้นฉบับด้วยสคริปต์ export ซึ่งตัดโฟลเดอร์หลักสูตรออก ล้าง log สร้างสารบัญใหม่ lint และตรวจข้อมูลส่วนตัวก่อนส่งออก อย่าแก้ไฟล์เหล่านี้ใน repo นี้โดยตรง ให้แก้ที่ wiki ต้นฉบับแล้ว export ใหม่ ส่วน `tabee-init` และ `tabee-update` แก้ใน repo นี้
+ความรู้ใน `plugins/tabee-wiki/kit/` และ skill 4 ตัว (ingest, ask-wiki, lint-wiki, new-program) สร้างจาก wiki ต้นฉบับด้วยสคริปต์ export ซึ่งตัดโฟลเดอร์หลักสูตรออก ล้าง log สร้างสารบัญใหม่ lint และตรวจข้อมูลส่วนตัวก่อนส่งออก อย่าแก้ไฟล์เหล่านี้ใน repo นี้โดยตรง ให้แก้ที่ wiki ต้นฉบับแล้ว export ใหม่ ส่วน `setup` และ `update` แก้ใน repo นี้
 
 ```bash
 python3 scripts/export_kit.py --dest <repo>/plugins/tabee-wiki/kit --skills-dest <repo>/plugins/tabee-wiki/skills --version 1.0.1   # รันใน wiki ต้นฉบับ
 ```
 
-จากนั้นแก้ `version` ใน `plugins/tabee-wiki/.claude-plugin/plugin.json` ให้ตรงกัน (ถ้าไม่เปลี่ยน ผู้ใช้จะไม่ได้รับอัปเดต) ตรวจด้วย `claude plugin validate ./plugins/tabee-wiki` แล้ว commit และ push ผู้ใช้อัปเดตด้วย `/plugin marketplace update tabee-tools` แล้ว `/tabee-wiki:tabee-update` ในแต่ละ wiki
+จากนั้นแก้ `version` ใน `plugins/tabee-wiki/.claude-plugin/plugin.json` ให้ตรงกัน (ถ้าไม่เปลี่ยน ผู้ใช้จะไม่ได้รับอัปเดต) ตรวจด้วย `claude plugin validate ./plugins/tabee-wiki` แล้ว commit และ push ผู้ใช้อัปเดตด้วย `/plugin marketplace update tabee-tools` แล้ว `/tabee-wiki:update` ในแต่ละ wiki
 
 ## License
 
