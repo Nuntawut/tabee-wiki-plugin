@@ -23,11 +23,11 @@
 ต้องมี [Claude Code](https://claude.com/claude-code), `python3` (3.9+) และ `git` • ถ้าจะให้ Claude อ่าน PDF แล้วเครื่องไม่มี `pdftoppm` ให้ติดตั้ง `python3 -m pip install pymupdf`
 
 ```
-/plugin marketplace add <owner>/<repo>
+/plugin marketplace add Nuntawut/tabee-wiki-plugin
 /plugin install tabee-wiki@tabee-tools
 ```
 
-แทน `<owner>/<repo>` ด้วยที่อยู่ GitHub ของ repo นี้ ถ้า repo เป็น private ผู้ติดตั้งต้องมีสิทธิ์อ่านและล็อกอิน git ในเครื่องไว้ (เช่น `gh auth login`)
+repo อยู่ที่ https://github.com/Nuntawut/tabee-wiki-plugin เป็น public ติดตั้งได้โดยไม่ต้องล็อกอิน GitHub
 
 ทดสอบจากเครื่องโดยไม่ผ่าน GitHub: `/plugin marketplace add ./path/to/tabee-wiki-plugin`
 
