@@ -70,11 +70,15 @@ repo เป็น public ติดตั้งได้โดยไม่ต้�
 จากนั้นเปิดโฟลเดอร์เป็น vault ใน [Obsidian](https://obsidian.md) เพื่ออ่านและดูกราฟ
 
 ```mermaid
-flowchart LR
-    A["📄 เอกสาร<br>raw/"] -->|ingest| B["📚 wiki/<br>Claude เขียนและดูแล"]
-    B -->|ask-wiki| C["💬 คำตอบ<br>พร้อมป้ายและเลขหน้า"]
-    C -.->|บันทึกคำตอบที่ใช้ซ้ำได้| B
-    B -->|lint-wiki| B
+flowchart TD
+    raw["📄 เอกสาร<br>raw/"]
+    wiki["📚 wiki/<br>ความรู้ที่สะสมไว้"]
+    ans["💬 คำตอบ<br>มีป้ายและเลขหน้า"]
+    lint["🧹 lint-wiki"]
+    raw -->|"① ingest — อ่านแล้วอัปเดตทุกหน้าที่เกี่ยวข้อง"| wiki
+    wiki -->|"② ask-wiki — ตอบจาก wiki"| ans
+    ans -.->|"③ คำตอบที่ใช้ซ้ำได้ บันทึกเป็นหน้าใหม่"| wiki
+    lint -.->|"ตรวจสุขภาพ"| wiki
 ```
 
 ---
