@@ -2,7 +2,7 @@
   "name": "tabee-wiki",
   "version": "1.0.0",
   "description": "LLM Wiki (Karpathy style) for TABEE engineering-program accreditation in Thailand: core knowledge of the TABEE criteria, PO/TK, process and evidence verified against the Council of Engineers documents (D01–D11), plus skills to start a wiki, add programs, ingest documents, answer questions with citations, and lint.",
-  "author": { "name": "TABEE Wiki maintainers" },
+  "author": { "name": "Nuntawut Kaoungku" },
   "license": "MIT",
   "keywords": ["tabee", "accreditation", "engineering", "obe", "wiki", "thai"]
 }

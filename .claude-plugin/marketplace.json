@@ -1,6 +1,6 @@
 {
   "name": "tabee-tools",
-  "owner": { "name": "TABEE Wiki maintainers" },
+  "owner": { "name": "Nuntawut Kaoungku" },
   "description": "เครื่องมือเตรียมรับรองมาตรฐาน TABEE สำหรับหลักสูตรวิศวกรรมศาสตร์",
   "plugins": [
     {
